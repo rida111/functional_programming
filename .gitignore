@@ -1,0 +1,45 @@
+# =========================
+# Eclipse project files
+# =========================
+.project
+.classpath
+.settings/
+.metadata/
+
+# =========================
+# Build output folders
+# =========================
+bin/
+target/
+out/
+build/
+
+# =========================
+# Log files
+# =========================
+*.log
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE backups
+# =========================
+*.tmp
+*.bak
+
+# =========================
+# Java compiled files (if any manual builds)
+# =========================
+*.class
+
+# =========================
+# Maven / Gradle specific (optional but safe)
+# =========================
+.mvn/
+mvnw
+mvnw.cmd
+.gradle/
