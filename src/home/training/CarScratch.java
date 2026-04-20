@@ -2,7 +2,16 @@ package home.training;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+
+class PassengerCountOrder implements Comparator<Car> {
+
+	@Override
+	public int compare(Car c1, Car c2) {
+		return c1.getPassengers().size() - c2.getPassengers().size();
+	}
+}
 
 public class CarScratch {
 
@@ -18,12 +27,17 @@ public class CarScratch {
 				Car.withGasColorPassengers(6, "Red", "Ender", "Hyrum", "Bonzo"));
 		
 		
-		showAll(cars);
+	//	showAll(cars); milestone
 		
 		//now show only red cars:
-		showAll(getRedCars(cars));
+	//	showAll(getRedCars(cars));  milestone
 		
-		//we want to find cars by gas level 
+		//sort cars according to passengersCount:
+		System.out.println("Sorting cars according to passengers count: ");
+		cars.sort(new PassengerCountOrder());
+		showAll(cars);
+		
+		//what if we want to find cars by gas level 
 	}
 	
 	//utility method:
