@@ -34,6 +34,8 @@ public class CarScratch {
 		
 		//sort cars according to passengersCount:
 		System.out.println("Sorting cars according to passengers count: ");
+		//by sorting we are passing an object holding behavior (and with no state) to perform sorting on that 
+		//object which is the list.
 		cars.sort(new PassengerCountOrder());
 		showAll(cars);
 		
