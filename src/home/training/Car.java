@@ -102,13 +102,13 @@ public class Car {
 		//step 1: Creating criteria class
 		private static class GasLevelCriterion implements SelectCriteria {
 
-			private int gasLevel;
+			private int gasThreshold;
 			public GasLevelCriterion(int gas) {
-				this.gasLevel = gas;
+				this.gasThreshold = gas;
 			}
 			@Override
 			public boolean test(Car c) {
-				return (c.gasLevel >= gasLevel ? true : false);
+				return (c.gasLevel >= gasThreshold ? true : false);
 			}
 		}
 		
