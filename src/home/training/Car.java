@@ -79,7 +79,7 @@ public class Car {
 		
 		
 		//static applies same concept for a static field:
-		//(like MAXIMUX_SEED: a field that belongs to the clas not instance of it.)
+		//(like MAXIMUX_SEED: a field that belongs to the class not instance of it.)
 		//step1:
 		private static class RedCarCriterion implements SelectCriteria {
 
@@ -99,6 +99,23 @@ public class Car {
 		}
 		
 		
+		//step 1: Creating criteria class
+		private static class GasLevelCriterion implements SelectCriteria {
+
+			private int gasLevel;
+			public GasLevelCriterion(int gas) {
+				this.gasLevel = gas;
+			}
+			@Override
+			public boolean test(Car c) {
+				return (c.gasLevel >= gasLevel ? true : false);
+			}
+		}
+		
+		//step2: FACTORY
+		public static GasLevelCriterion getGasLevelCriterion(int gasLevel) {
+			return new GasLevelCriterion(gasLevel);
+		}
 		
 		
 }

@@ -19,8 +19,15 @@ public class CarScratch {
 				Car.withGasColorPassengers(6, "Red", "Ender", "Hyrum", "Bonzo"));
 		
 		
-		List<Car> redCars = selectByCriterion(cars, Car.getRedCarCriterion());
-		showAll(redCars);
+		/*
+		 * List<Car> redCars = selectByCriterion(cars, Car.getRedCarCriterion());
+		 * showAll(redCars);
+		 */
+		
+		System.out.println("Show cars with gas levels greater than or equal to 6");
+		showAll(selectByCriterion(cars, Car.getGasLevelCriterion(6)));
+		
+		
 	}
 	
 	//utility method:
@@ -43,20 +50,6 @@ public class CarScratch {
 		  }
 		}
 		return selectedCars;
-	}
-	
-	//utility show red cars:
-	//creating a new list is functional way. Suppose it filters the same list and other pieces of our code uses that list
-	//=> they will notice that blue cars and other than red have disappeared from the list.
-	public static List<Car> getRedCars(List<Car> in) {
-		List<Car> out = new ArrayList<Car>();
-		
-		for(Car c: in) {
-			if(c.getColor().equalsIgnoreCase("red")) {
-				out.add(c);
-			}
-		}
-		return out;
 	}
 	
 }
