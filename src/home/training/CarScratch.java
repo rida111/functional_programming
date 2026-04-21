@@ -2,16 +2,8 @@ package home.training;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
-class PassengerCountOrder implements Comparator<Car> {
-
-	@Override
-	public int compare(Car c1, Car c2) {
-		return c1.getPassengers().size() - c2.getPassengers().size();
-	}
-}
 
 public class CarScratch {
 
@@ -27,29 +19,30 @@ public class CarScratch {
 				Car.withGasColorPassengers(6, "Red", "Ender", "Hyrum", "Bonzo"));
 		
 		
-	//	showAll(cars); milestone
-		
-		//now show only red cars:
-	//	showAll(getRedCars(cars));  milestone
-		
-		//sort cars according to passengersCount:
-		System.out.println("Sorting cars according to passengers count: ");
-		//by sorting we are passing an object holding behavior (and with no state) to perform sorting on that 
-		//object which is the list.
-		cars.sort(new PassengerCountOrder());
-		showAll(cars);
-		
-		//what if we want to find cars by gas level 
+		List<Car> redCars = selectByCriterion(cars, Car.getRedCarCriterion());
+		showAll(redCars);
 	}
 	
 	//utility method:
-	public static void showAll(List<Car> cars) {
+	public static void showAll (List<Car> cars) {
 		int counter = 1;
 		for (Car car : cars) {
 			System.out.println(counter + "- " + car);
 			counter ++;
 		}
 		System.out.println("----------------------------------------------");
+	}
+	
+	//utility method:
+	public static List<Car> selectByCriterion (List<Car> cars, SelectCriteria crit) {
+		List<Car> selectedCars = new ArrayList<Car>();
+		
+		for (Car car : cars) {
+		  if (crit.test(car)) {
+			 selectedCars.add(car);
+		  }
+		}
+		return selectedCars;
 	}
 	
 	//utility show red cars:

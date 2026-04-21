@@ -78,5 +78,27 @@ public class Car {
 		
 		
 		
+		//static applies same concept for a static field:
+		//(like MAXIMUX_SEED: a field that belongs to the clas not instance of it.)
+		//step1:
+		private static class RedCarCriterion implements SelectCriteria {
+
+			@Override
+			public boolean test(Car c) {
+				return c.color.equalsIgnoreCase("red")? true : false;
+			}
+		}
+		
+		//step2: 
+		private static final RedCarCriterion RED_CAR_CRITERION = new RedCarCriterion();
+		
+		//step3: factory method:
+		public static RedCarCriterion getRedCarCriterion() {
+			return RED_CAR_CRITERION; //recommended way because we can comment this and return new instance of 
+			//RedCarCriterion class without the code using it being modified.
+		}
+		
+		
+		
 		
 }
