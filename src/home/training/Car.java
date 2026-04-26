@@ -77,53 +77,26 @@ public class Car {
 		}
 		
 		
-		//static applies same concept for a static field:
-		//(like MAXIMUX_SEED: a field that belongs to the class not instance of it.)
-		//private because the factory is returning an instance of an interface. It's not admitting to the actual
-		//concrete implementation of that interface => no body can see our class any longer.
-		//it turns out that java allows us to make the class itself private
-		//step1:
-		private static class RedCarCriterion implements SelectCriteria {
-
-			@Override
-			public boolean test(Car c) {
-				return c.color.equalsIgnoreCase("red")? true : false;
-			}
-		}
+		private static final SelectCriteria RED_CAR_CRITERION =  (Car c) -> {
+			return c.color.equalsIgnoreCase("red")? true : false;
+		};
 		
-		//step2: only one object is needed
-		private static final RedCarCriterion RED_CAR_CRITERION = new RedCarCriterion();
-		
-		//step3: factory method: we can return a type that is assignment compatible 
-		//with the return type 
 		public static SelectCriteria getRedCarCriterion() {
-			return RED_CAR_CRITERION; //recommended way because we can comment this and return new instance of 
-			//RedCarCriterion class without the code using it being modified.
+			return RED_CAR_CRITERION; 
 		}
 		
 		
 		//step 1: Creating criteria class
 		//it's completely legitimate and proper to embed one class inside 
 		//another class.
-		private static class GasLevelCriterion implements SelectCriteria {
-
-			private int threshold;
-			
-			public GasLevelCriterion(int threshold) {
-				this.threshold = threshold;
-			}
-			@Override
-			public boolean test(Car c) {
-				return (c.gasLevel >= threshold ? true : false);
-			}
-		}
+		
 		
 		//step2: FACTORY
-		public static SelectCriteria getGasLevelCriterion(int gasLevel) {
+		public static SelectCriteria getGasLevelCriterion(final int threshold) {
 			//in this case, this factory can't return a singleton object because
 			//each time we call this factory, we could be providing a different threshold.
 			//
-			return new GasLevelCriterion(gasLevel);
+			return (Car c) -> {return c.gasLevel > threshold ? true: false;};  
 		}
 		
 		
