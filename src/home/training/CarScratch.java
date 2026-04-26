@@ -40,7 +40,7 @@ public class CarScratch {
 		System.out.println("----------------------------------------------");
 	}
 	
-	//utility method:
+	//method that receives a method that hold a behavior to perform its logic:
 	public static List<Car> selectByCriterion (List<Car> cars, SelectCriteria crit) {
 		List<Car> selectedCars = new ArrayList<Car>();
 		
