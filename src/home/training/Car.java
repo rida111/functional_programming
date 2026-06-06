@@ -25,7 +25,7 @@ public class Car {
 		
 		
 		//using a named static factory method(=> conveying the meaning of the arguments to it)
-		//starting from java8 => exclusive use of static factories isntead of having public constructors
+		//starting from java8 => exclusive use of static factories instead of having public constructors
 		//with the exception of exceptions.
 		public static Car withGasColorPassengers(int gasLevel, String color, String... passengers) {
 			//using immutable data whenever possible.
@@ -96,7 +96,7 @@ public class Car {
 			//in this case, this factory can't return a singleton object because
 			//each time we call this factory, we could be providing a different threshold.
 			//
-			return (Car c) -> {return c.gasLevel > threshold ? true: false;};  
+			return c -> {return c.gasLevel > threshold ? true: false;};  
 		}
 		
 		
