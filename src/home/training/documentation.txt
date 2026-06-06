@@ -1,0 +1,34 @@
+till now:
+1-
+we learned that starting from java 8, there is exclusive usage of factory methods instead of constructors:
+	When we have a factory method: one of the things that we can do that we can't do with a constructor is that we
+    can return an object that is assignment compatible with the return type of the factory method. If we call a constructor
+    we basically get a brand new object of exactly same type you named or you get an exception. and the factory pattern
+	allows more flexibility in that respect. It turns out that it's useful way of hiding information.
+-------------------------------------------------------------------------------------------------------------------
+2-
+	//method that receives a method that hold a behavior to perform its logic.
+	// Example:
+	public static List<Car> selectByCriterion (List<Car> cars, SelectCriteria crit) {
+		List<Car> selectedCars = new ArrayList<Car>();
+		
+		for (Car car : cars) {
+		  if (crit.test(car)) {
+			 selectedCars.add(car);
+		  }
+		}
+		return selectedCars;
+	}
+	
+List<Car> redCars = selectByCriterion(cars, Car.getRedCarCriterion());
+
+	public static SelectCriteria getRedCarCriterion() {
+			return RED_CAR_CRITERION; 
+	}
+		
+	private static final SelectCriteria RED_CAR_CRITERION =  (Car c) -> {
+		return c.color.equalsIgnoreCase("red")? true : false;
+	};
+	
+-----------------------------------------------------------------------------
+
