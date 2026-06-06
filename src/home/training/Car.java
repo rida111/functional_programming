@@ -77,10 +77,17 @@ public class Car {
 		}
 		
 		
+		//lambda expression:
+		//1- private => client who need this lambda can 
+		//   only deal with factory function that is :getRedCarCriterion()
+		//2- static => it belong to the class idea similar to MAXIMUM_SPEED(SAME FOR ALL INSTANCES)
+		//3- final a behavior is declared and initialized and can' change it's value after that.
 		private static final SelectCriteria RED_CAR_CRITERION =  (Car c) -> {
 			return c.color.equalsIgnoreCase("red")? true : false;
 		};
 		
+		
+		//4- factory function that return lambda variable here but may return any instance of SelectionCritieria instance
 		public static SelectCriteria getRedCarCriterion() {
 			return RED_CAR_CRITERION; 
 		}
