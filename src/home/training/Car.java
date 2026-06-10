@@ -82,7 +82,7 @@ public class Car {
 		//   only deal with factory function that is :getRedCarCriterion()
 		//2- static => it belong to the class idea similar to MAXIMUM_SPEED(SAME FOR ALL INSTANCES)
 		//3- final => This variable will always refer to the same criterion object for the lifetime of the program.
-		private static final SelectCriteria RED_CAR_CRITERION =  (Car c) -> {
+		private static final SelectCriteria<Car> RED_CAR_CRITERION =  (Car c) -> {
 			return c.color.equalsIgnoreCase("red")? true : false;
 		};
 		
@@ -92,7 +92,7 @@ public class Car {
 		//can return an object that is assignment compatible with the return type of the factory method. If we call a constructor
 		//we basically get a brand new object of exactly same type you named or you get an exception. and the factory pattern
 		//allows more flexibility in that respect. It turns out that it's useful way of hiding information.
-		public static SelectCriteria getRedCarCriterion() {
+		public static SelectCriteria<Car> getRedCarCriterion() {
 			return RED_CAR_CRITERION; 
 		}
 		 
@@ -103,7 +103,7 @@ public class Car {
 		
 		
 		//step2: FACTORY
-		public static SelectCriteria getGasLevelCriterion(final int threshold) {
+		public static SelectCriteria<Car> getGasLevelCriterion(final int threshold) {
 			//in this case, this factory can't return a singleton object because
 			//each time we call this factory, we could be providing a different threshold.
 			//

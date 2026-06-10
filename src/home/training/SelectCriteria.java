@@ -1,6 +1,6 @@
 package home.training;
 
-public interface SelectCriteria {
+public interface SelectCriteria<X> {
 
-	boolean test(Car c);
+	boolean test(X x);
 }

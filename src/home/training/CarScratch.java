@@ -1,5 +1,6 @@
 package home.training;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -28,28 +29,43 @@ public class CarScratch {
 		showAll(selectByCriterion(cars, Car.getGasLevelCriterion(6)));
 		
 		
+		//working with Strings:
+		List<String> colors = Arrays.asList("LightCoral", "pink", "Blue", "Orange", "Gold", "pulm", "limeGreen");
+		showAll(selectByCriterion(colors, (c)-> {return c.length() > 5;} ) );
+		showAll(selectByCriterion(colors, (clr)-> {return Character.isUpperCase(clr.charAt(0));}));
+		
+		//working with LocalDates:
+		LocalDate today = LocalDate.now();
+		List<LocalDate> dates = Arrays.asList(today, today.plusDays(1), today.plusDays(7), today.minusDays(1) );
+		List<LocalDate> futureDates = selectByCriterion(dates, dt -> {return dt.isAfter(today); });
+		
+		showAll(futureDates);
+		
+		
 	}
 	
 	//utility method:
-	public static void showAll (List<Car> cars) {
+	public static <E> void showAll (List<E> list) {
 		int counter = 1;
-		for (Car car : cars) {
-			System.out.println(counter + "- " + car);
+		for (E e : list) {
+			System.out.println(counter + "- " + e);
 			counter ++;
 		}
 		System.out.println("----------------------------------------------");
 	}
 	
 	//method that receives a method that hold a behavior to perform its logic:
-	public static List<Car> selectByCriterion (List<Car> cars, SelectCriteria crit) {
-		List<Car> selectedCars = new ArrayList<Car>();
+	public static <T> List<T> selectByCriterion (List<T> list, SelectCriteria<T> crit) {
+		List<T> selectedCars = new ArrayList<T>();
 		
-		for (Car car : cars) {
-		  if (crit.test(car)) {
-			 selectedCars.add(car);
+		for (T x : list) {
+		  if (crit.test(x)) {
+			 selectedCars.add(x);
 		  }
 		}
 		return selectedCars;
 	}
+	
+	
 	
 }
